@@ -530,7 +530,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
   const activeFeatures = features.filter(f => f.enabled);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-blue-600 selection:text-white relative">
+    <div className="min-h-screen edusmart-landing-green-red-bg text-slate-900 flex flex-col font-sans selection:bg-emerald-600 selection:text-white relative">
       
 
       {/* Persistent Toast Feedback Banner */}
@@ -580,7 +580,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           1. HEADER NAVBAR (FULLY CUSTOMIZABLE)
           ======================================================== */}
       {visibility.header && (
-        <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm relative group">
+        <header className="sticky top-0 z-40 edusmart-purple-header backdrop-blur-xl border-b border-purple-400/50 shadow-md relative group">
           
           {/* In-Context Section Edit Bar when Edit Mode is active */}
           {isSuperAdminEditMode && (
@@ -621,23 +621,23 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                 />
               </div>
               <div className="min-w-0">
-                <span className="font-sans font-black text-base sm:text-xl tracking-tight text-slate-950 block leading-tight truncate">
-                  <span className="text-[#0B3075]">Edu-</span><span className="text-[#F5A623]">Smart</span> <span className="text-[#0B3075] text-[11px] sm:text-sm uppercase tracking-wider font-extrabold ml-0.5 sm:ml-1">PORTAL</span>
+                <span className="font-sans font-black text-base sm:text-xl tracking-tight text-white block leading-tight truncate">
+                  <span className="text-white">Edu-</span><span className="text-amber-300">Smart</span> <span className="text-purple-100 text-[11px] sm:text-sm uppercase tracking-wider font-extrabold ml-0.5 sm:ml-1">PORTAL</span>
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.08em] sm:tracking-[0.1em] text-slate-500 uppercase block mt-0.5 truncate">
+                <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.08em] sm:tracking-[0.1em] text-purple-100/90 uppercase block mt-0.5 truncate">
                   By Gadsa Systems · Multi-Tenant LMS
                 </span>
               </div>
             </div>
 
             {/* Desktop Nav Links (Dynamic from config) */}
-            <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-6 text-[13px] font-semibold text-slate-600">
+            <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-2 text-[13px] font-bold text-white">
               {header.navLinks.filter(link => link.enabled && link.sectionId !== 'pricing-section' && link.id !== 'nav-pricing').map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.sectionId, link.id)}
-                  className={`relative py-2 transition-colors cursor-pointer after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-blue-600 after:transition-transform ${
-                    activeTab === link.id ? 'text-blue-700 after:scale-x-100' : 'hover:text-blue-700 after:scale-x-0 hover:after:scale-x-100'
+                  className={`relative px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                    activeTab === link.id ? 'bg-white/25 text-white shadow-xs' : 'hover:bg-white/15 text-white/95'
                   }`}
                 >
                   {link.label}
@@ -699,7 +699,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
-                className="p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="p-2 text-white hover:text-purple-100 rounded-lg hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-200"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -709,7 +709,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
           {/* Mobile Navigation Drawer */}
           {mobileMenuOpen && (
-            <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-5 space-y-3 shadow-lg">
+            <div className="xl:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 pt-3 pb-5 space-y-3 shadow-lg">
               {header.navLinks.filter(l => l.enabled && l.sectionId !== 'pricing-section' && l.id !== 'nav-pricing').map((link) => (
                 <button
                   key={link.id}
@@ -763,10 +763,10 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           2. HERO SECTION (FULLY CUSTOMIZABLE)
           ======================================================== */}
       {visibility.hero && (
-        <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50/70 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 border-b border-slate-100 group">
+        <section className="relative overflow-hidden bg-transparent pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 border-b border-white/25 group">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute -top-40 right-[-8%] h-[30rem] w-[30rem] rounded-full bg-blue-200/35 blur-3xl" />
-            <div className="absolute -bottom-48 left-[20%] h-80 w-80 rounded-full bg-cyan-100/50 blur-3xl" />
+            <div className="absolute -top-40 right-[-8%] h-[30rem] w-[30rem] rounded-full bg-red-300/30 blur-3xl" />
+            <div className="absolute -bottom-48 left-[20%] h-80 w-80 rounded-full bg-emerald-200/35 blur-3xl" />
           </div>
           
           {/* In-Context Hero Toolbar - Strictly Super Admin Only */}
@@ -792,10 +792,10 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           )}
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               
               {/* Left Hero Content */}
-              <div className="lg:col-span-7 space-y-7 text-left">
+              <div className="lg:col-span-7 space-y-7 text-left bg-white/92 backdrop-blur-md p-6 sm:p-8 lg:p-10 rounded-3xl border border-white/80">
                 
                 {/* Category Pill Tag */}
                 {hero.pillTag && (
@@ -921,7 +921,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           3. SOCIAL PROOF / IMPACT & STATS SECTION
           ======================================================== */}
       {visibility.stats && stats.length > 0 && (
-        <section id="stats-section" className="py-10 sm:py-12 bg-gradient-to-r from-slate-950 via-slate-900 to-blue-950 text-white border-b border-slate-800 relative group">
+        <section id="stats-section" className="py-10 sm:py-12 bg-slate-950/75 backdrop-blur-md text-white border-b border-white/20 relative group">
           
           {isSuperAdminEditMode && (
             <div className="absolute top-2 right-4 z-20 flex items-center gap-2 bg-slate-950 text-white px-3 py-1 rounded-xl border border-amber-400 text-xs font-bold">
@@ -985,7 +985,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           4. CORE FEATURE CARDS SECTION
           ======================================================== */}
       {visibility.features && (
-        <section id="features-section" className="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-100 relative group">
+        <section id="features-section" className="py-16 sm:py-24 bg-white/10 backdrop-blur-[1px] border-b border-white/25 relative group">
           
           {isSuperAdminEditMode && (
             <div className="absolute top-4 right-4 z-20 flex items-center gap-2 bg-slate-950 text-white px-3 py-1.5 rounded-xl border border-amber-400 text-xs font-bold">
@@ -1018,7 +1018,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             
-            <div className="text-center max-w-3xl mx-auto space-y-3">
+            <div className="text-center max-w-3xl mx-auto space-y-3 bg-white/92 backdrop-blur-md rounded-3xl px-6 py-7 border border-white/80 shadow-lg">
               <span className="text-[11px] font-extrabold tracking-[0.14em] text-blue-700 uppercase bg-blue-50 px-3 py-1.5 rounded-full border border-blue-100">
                 Institutional Capabilities
               </span>
@@ -1101,7 +1101,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           5. ABOUT & REGISTERED INSTITUTIONAL NETWORK
           ======================================================== */}
       {visibility.about && (
-        <section id="about-section" className="py-16 sm:py-20 bg-slate-50 border-b border-slate-100 relative group">
+        <section id="about-section" className="py-16 sm:py-20 bg-white/10 backdrop-blur-[1px] border-b border-white/25 relative group">
           
           {isSuperAdminEditMode && (
             <div className="absolute top-4 right-4 z-20 flex items-center gap-2 bg-slate-950 text-white px-3 py-1.5 rounded-xl border border-amber-400 text-xs font-bold">
@@ -1122,7 +1122,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           )}
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto">
+            <div className="max-w-4xl mx-auto bg-white/92 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-white/80 shadow-xl">
               
               <div className="space-y-4 text-left">
                 <span className="text-xs font-black tracking-widest text-blue-700 uppercase bg-blue-100/70 px-3 py-1 rounded-full border border-blue-200">
@@ -1174,7 +1174,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           6. TESTIMONIALS & REVIEWS SECTION
           ======================================================== */}
       {visibility.testimonials && (
-        <section id="testimonials-section" className="py-16 sm:py-24 bg-white border-b border-slate-100 relative group">
+        <section id="testimonials-section" className="py-16 sm:py-24 bg-white/10 backdrop-blur-[1px] border-b border-white/25 relative group">
           
           {isSuperAdminEditMode && (
             <div className="absolute top-4 right-4 z-20 flex items-center gap-2 bg-slate-950 text-white px-3 py-1.5 rounded-xl border border-amber-400 text-xs font-bold">
@@ -1206,7 +1206,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             
-            <div className="text-center max-w-2xl mx-auto space-y-3">
+            <div className="text-center max-w-2xl mx-auto space-y-3 bg-white/92 backdrop-blur-md rounded-3xl px-6 py-6 border border-white/80 shadow-lg">
               <span className="text-xs font-black tracking-widest text-blue-700 uppercase bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                 School Leadership Feedback
               </span>
@@ -1220,7 +1220,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {testimonials.map((test) => (
-                <div key={test.id} className="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-xs hover:shadow-md transition-all text-left space-y-4 relative group/test">
+                <div key={test.id} className="bg-white/95 rounded-2xl p-6 border border-slate-200 shadow-xs hover:shadow-md transition-all text-left space-y-4 relative group/test">
                   {isSuperAdminEditMode && (
                     <div className="absolute top-3 right-3 flex items-center gap-1 z-10">
                       <button
@@ -1276,7 +1276,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           8. FAQ ACCORDION SECTION
           ======================================================== */}
       {visibility.faq && (
-        <section id="faq-section" className="py-16 sm:py-20 bg-white border-b border-slate-100 relative group">
+        <section id="faq-section" className="py-16 sm:py-20 bg-white/10 backdrop-blur-[1px] border-b border-white/25 relative group">
           
           {isSuperAdminEditMode && (
             <div className="absolute top-4 right-4 z-20 flex items-center gap-2 bg-slate-950 text-white px-3 py-1.5 rounded-xl border border-amber-400 text-xs font-bold">
@@ -1305,19 +1305,19 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           )}
 
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div className="text-center space-y-2">
+            <div className="text-center space-y-2 bg-white/92 backdrop-blur-md rounded-3xl px-6 py-6 border border-white/80 shadow-lg">
               <span className="text-xs font-black tracking-widest text-blue-700 uppercase bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                 Common Inquiries
               </span>
               <h2 className="text-3xl font-black text-slate-900 font-serif">Frequently Asked Questions</h2>
-              <p className="text-xs text-slate-500">Everything you need to know about our Kenyan CBC platform and institutional security.</p>
+              <p className="text-xs text-slate-600">Everything you need to know about our Kenyan CBC platform and institutional security.</p>
             </div>
 
             <div className="space-y-3 text-left">
               {faqs.map((faq) => {
                 const isOpen = expandedFaqId === faq.id;
                 return (
-                  <div key={faq.id} className="border border-slate-200 rounded-2xl overflow-hidden transition-all bg-slate-50/50">
+                  <div key={faq.id} className="border border-white/80 rounded-2xl overflow-hidden transition-all bg-white/95 shadow-md">
                     <div className="flex items-center justify-between p-4 bg-white cursor-pointer select-none" onClick={() => setExpandedFaqId(isOpen ? null : faq.id)}>
                       <div className="flex items-center gap-2 font-bold text-sm text-slate-900">
                         <HelpCircle className="w-4 h-4 text-blue-600 shrink-0" />
@@ -1365,7 +1365,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           9. CONTACT SECTION
           ======================================================== */}
       {visibility.contact && (
-        <section id="contact-section" className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200 relative group">
+        <section id="contact-section" className="py-16 sm:py-20 bg-white/10 backdrop-blur-[1px] border-b border-white/25 relative group">
           
           {isSuperAdminEditMode && (
             <div className="absolute top-4 right-4 z-20 flex items-center gap-2 bg-slate-950 text-white px-3 py-1.5 rounded-xl border border-amber-400 text-xs font-bold">
@@ -1386,7 +1386,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           )}
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 text-left space-y-6">
+            <div className="max-w-3xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-10 shadow-xl border border-white/80 text-left space-y-6">
               <div className="text-center space-y-2">
                 <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">{contact.sectionBadge}</span>
                 <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-serif">{contact.sectionTitle}</h2>
@@ -1425,7 +1425,7 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
           10. FOOTER (WITH DISCREET PLATFORM ADMIN ACCESS)
           ======================================================== */}
       {visibility.footer && (
-        <footer className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-xs relative group">
+        <footer className="edusmart-purple-footer text-white/90 py-5 border-t border-purple-400/40 text-xs relative group">
           
           {isSuperAdminEditMode && (
             <div className="absolute top-2 right-4 z-20 flex items-center gap-2 bg-slate-950 text-white px-3 py-1 rounded-xl border border-amber-400 text-xs font-bold">
@@ -1439,51 +1439,51 @@ export const PublicLandingPage: React.FC<PublicLandingPageProps> = ({
             </div>
           )}
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3.5">
               
-              <div className="flex items-center gap-3.5">
-                <div className="bg-white p-1 rounded-2xl border border-slate-700 shadow-lg flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-2.5">
+                <div className="bg-white p-1 rounded-xl border border-white/60 shadow-md flex items-center justify-center shrink-0">
                   <img 
                     src="/assets/aistudio/WhatsApp_Image_2026-10-22_at_12.24.43_41514bbb.jpeg" 
                     alt="Edu-Smart PORTAL By Gadsa Systems" 
-                    className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
+                    className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = '/edusmart-portal-logo.jpeg';
                     }}
                   />
                 </div>
-                <div className="text-left">
-                  <span className="font-sans font-black text-white text-base sm:text-lg block tracking-tight">
-                    <span className="text-white">Edu-</span><span className="text-amber-400">Smart</span> <span className="text-blue-300 text-xs sm:text-sm uppercase tracking-wider font-extrabold ml-1">PORTAL</span>
+                <div className="text-left leading-tight">
+                  <span className="font-sans font-black text-white text-sm sm:text-base block tracking-tight">
+                    <span className="text-white">Edu-</span><span className="text-amber-300">Smart</span> <span className="text-emerald-100 text-[11px] sm:text-xs uppercase tracking-wider font-extrabold ml-1">PORTAL</span>
                   </span>
-                  <span className="text-[11px] text-slate-400 block font-medium mt-0.5">
+                  <span className="text-[10px] text-white/85 block font-medium">
                     By Gadsa Systems · Multi-Tenant Platform
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-6 font-medium">
+              <div className="flex flex-wrap items-center gap-4 sm:gap-5 font-semibold text-white/95">
                 {header.navLinks.filter(l => l.enabled && l.sectionId !== 'pricing-section' && l.id !== 'nav-pricing').slice(0, 5).map(link => (
-                  <button key={link.id} onClick={() => scrollToSection(link.sectionId, link.id)} className="hover:text-white transition-colors cursor-pointer">
+                  <button key={link.id} onClick={() => scrollToSection(link.sectionId, link.id)} className="hover:text-amber-200 transition-colors cursor-pointer">
                     {link.label}
                   </button>
                 ))}
-                <button onClick={onNavigateToLogin} className="hover:text-white font-bold text-blue-400 transition-colors cursor-pointer">
+                <button onClick={onNavigateToLogin} className="hover:text-amber-200 font-bold text-amber-300 transition-colors cursor-pointer">
                   {header.loginButtonLabel}
                 </button>
               </div>
 
             </div>
 
-            <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
+            <div className="pt-3 border-t border-white/25 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-white/90">
               <div>
                 {footer.copyrightText} · {footer.developerCredit}
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2 text-slate-500">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                <div className="flex items-center gap-2 text-white/85">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-200" />
                   <span>Secure · Reliable · Multi-Tenant</span>
                 </div>
 

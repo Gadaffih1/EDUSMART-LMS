@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200" role="banner">
+    <header className="sticky top-0 z-40 edusmart-purple-header backdrop-blur border-b border-purple-400/50 shadow-sm" role="banner">
       {/* Skip to Main Content Link for Screen Readers and Keyboard Users */}
       <a
         href="#main-content"
@@ -193,14 +193,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <div className="leading-tight min-w-0">
               <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-sm sm:text-base font-black tracking-tight text-slate-950 font-serif truncate max-w-[140px] sm:max-w-[220px] md:max-w-xs">
+                <span className="text-sm sm:text-base font-black tracking-tight text-white font-serif truncate max-w-[140px] sm:max-w-[220px] md:max-w-xs">
                   {currentTenant.name}
                 </span>
-                <span className="hidden xl:inline-block text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="hidden xl:inline-block text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-white/20 text-white border border-white/30">
                   {currentTenant.code}
                 </span>
               </div>
-              <p className="hidden sm:block text-[10px] text-slate-500 font-medium truncate max-w-[140px] sm:max-w-[220px]">
+              <p className="hidden sm:block text-[10px] text-purple-100/90 font-semibold truncate max-w-[140px] sm:max-w-[220px]">
                 {currentTenant.motto}
               </p>
             </div>
@@ -211,28 +211,28 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="hidden lg:flex items-center gap-2 text-xs">
           {currentUser ? (
             <div 
-              className="flex items-center gap-2 text-slate-600"
+              className="flex items-center gap-2 text-slate-900 bg-white/90 px-3 py-1.5 rounded-xl border border-white/80 shadow-xs"
               aria-label={
                 screenReaderMode
                   ? `Active User Profile: ${currentUser.name}, Role: ${getRoleLabel(currentUser.role)}${currentUser.grade ? `, Grade ${currentUser.grade} ${currentUser.stream || ''}` : ''}`
                   : undefined
               }
             >
-              <span className="font-medium text-slate-900">{currentUser.name}</span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span className="text-emerald-700 font-semibold">{getRoleLabel(currentUser.role)}</span>
+              <span className="font-bold text-slate-950">{currentUser.name}</span>
+              <span aria-hidden="true" className="text-slate-500">·</span>
+              <span className="text-emerald-900 font-bold">{getRoleLabel(currentUser.role)}</span>
               {switchedWorkspaceRole && (
                 <>
-                  <span aria-hidden="true" className="text-slate-300">&rarr;</span>
-                  <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold">
+                  <span aria-hidden="true" className="text-slate-500">&rarr;</span>
+                  <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold">
                     {getAdministrativeRoleShortName(switchedWorkspaceRole)} Workspace
                   </span>
                 </>
               )}
               {currentUser.grade && (
                 <>
-                  <span aria-hidden="true" className="text-slate-300">·</span>
-                  <span>Grade {currentUser.grade} {currentUser.stream ? `(${currentUser.stream})` : ''}</span>
+                  <span aria-hidden="true" className="text-slate-500">·</span>
+                  <span className="font-semibold text-slate-900">Grade {currentUser.grade} {currentUser.stream ? `(${currentUser.stream})` : ''}</span>
                 </>
               )}
             </div>
@@ -244,14 +244,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                   window.dispatchEvent(new CustomEvent('landing-nav', { detail: 'home' }));
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 rounded-lg transition-colors cursor-pointer"
                 aria-label={
                   screenReaderMode
                     ? "EduSmart Homepage: Overview of school portal, curriculum pathways, and institutional news"
                     : "Home"
                 }
               >
-                <Home className="w-3.5 h-3.5 text-emerald-600" />
+                <Home className="w-3.5 h-3.5 text-emerald-200" />
                 <span>Home</span>
               </button>
 
@@ -261,14 +261,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                   window.dispatchEvent(new CustomEvent('landing-nav', { detail: 'announcements' }));
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 rounded-lg transition-colors cursor-pointer"
                 aria-label={
                   screenReaderMode
                     ? "School Announcements: Ministry circulars, term dates, and administrative alerts"
                     : "Announcements"
                 }
               >
-                <Megaphone className="w-3.5 h-3.5 text-amber-600" />
+                <Megaphone className="w-3.5 h-3.5 text-amber-200" />
                 <span>Announcements</span>
               </button>
 
@@ -278,14 +278,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                   window.dispatchEvent(new CustomEvent('landing-nav', { detail: 'calendar' }));
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 rounded-lg transition-colors cursor-pointer"
                 aria-label={
                   screenReaderMode
                     ? "School Calendar: Academic terms, exam schedules, and holiday dates"
                     : "School Calendar"
                 }
               >
-                <Calendar className="w-3.5 h-3.5 text-blue-600" />
+                <Calendar className="w-3.5 h-3.5 text-sky-200" />
                 <span>School Calendar</span>
               </button>
 
@@ -295,14 +295,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                   window.dispatchEvent(new CustomEvent('landing-nav', { detail: 'contact' }));
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 rounded-lg transition-colors cursor-pointer"
                 aria-label={
                   screenReaderMode
                     ? "Contact School: Direct campus telephone, email directory, and location map"
                     : "Contact School"
                 }
               >
-                <Phone className="w-3.5 h-3.5 text-indigo-600" />
+                <Phone className="w-3.5 h-3.5 text-purple-200" />
                 <span>Contact School</span>
               </button>
             </nav>
@@ -328,8 +328,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={toggleMobileOverlapProtection}
             className={`p-2 rounded-lg transition-colors cursor-pointer flex items-center justify-center ${
               isMobileOverlapProtectionEnabled 
-                ? 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 ring-1 ring-emerald-300' 
-                : 'text-slate-400 hover:bg-slate-100'
+                ? 'text-emerald-900 bg-emerald-50 hover:bg-emerald-100 ring-1 ring-emerald-300' 
+                : 'text-white/90 hover:text-white hover:bg-white/15'
             }`}
             title={
               isMobileOverlapProtectionEnabled 
@@ -347,7 +347,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Settings & Storage Management Button */}
           <button
             onClick={() => setShowSettingsModal(true)}
-            className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+            className="p-2 rounded-lg text-white/90 hover:text-white hover:bg-white/15 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200 cursor-pointer"
             title="Settings & CBC Storage Management"
             aria-label="Settings and Storage Management"
           >
@@ -502,10 +502,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Accessibility Assistive Menu Trigger (High Contrast, Font Size, Screen Reader Labels) */}
           <button
             onClick={() => setShowAccessibilityModal(true)}
-            className={`p-2 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer relative flex items-center justify-center ${
+            className={`p-2 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-purple-200 cursor-pointer relative flex items-center justify-center ${
               isCustomized
-                ? 'bg-indigo-100 text-indigo-900 ring-2 ring-indigo-500 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-white text-purple-900 ring-2 ring-amber-300 shadow-xs'
+                : 'text-white/90 hover:text-white hover:bg-white/15'
             }`}
             title="Accessibility Menu (Alt+A): High Contrast, Font Size Scaling & Screen Reader Directory"
             aria-label={
@@ -514,7 +514,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 : "Accessibility Menu (Alt+A)"
             }
           >
-            <Accessibility className="w-4 h-4 text-indigo-700" />
+            <Accessibility className={`w-4 h-4 ${isCustomized ? 'text-purple-800' : 'text-white'}`} />
             {isCustomized && (
               <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-indigo-600 rounded-full ring-2 ring-white" />
             )}
@@ -524,10 +524,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {currentUser && (
             <button
               onClick={toggleNotifications}
-              className={`relative p-2 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+              className={`relative p-2 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-purple-200 ${
                 isNotificationOpen 
-                  ? 'bg-emerald-100 text-emerald-800 ring-2 ring-emerald-500 shadow-inner'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-emerald-100 text-emerald-800 ring-2 ring-emerald-400 shadow-inner'
+                  : 'text-white/90 hover:text-white hover:bg-white/15'
               }`}
               title={
                 isNotificationOpen

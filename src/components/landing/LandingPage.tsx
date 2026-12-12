@@ -312,13 +312,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans selection:bg-emerald-500 selection:text-white w-full max-w-full overflow-x-hidden">
+    <div className="min-h-screen edusmart-landing-green-red-bg flex flex-col font-sans selection:bg-emerald-500 selection:text-white w-full max-w-full overflow-x-hidden">
       
       {/* ========================================================
           RESPONSIVE IN-PAGE HEADER BAR & MOBILE HAMBURGER NAVIGATION
           Desktop: Full Horizontal Bar · Mobile & Tablet: Hamburger Menu + Vertical Drawer
           ======================================================== */}
-      <nav className="bg-slate-900 border-b border-slate-800 text-white sticky top-16 z-30 shadow-xs">
+      <nav className="edusmart-purple-footer border-b border-purple-400/40 text-white sticky top-16 z-30 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between text-xs">
           
           {/* DESKTOP FULL NAVIGATION (≥1024px) */}
@@ -650,7 +650,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               > Welcome to the School Portal
               > A secure digital platform connecting learners, teachers, parents and school leadership.
               ======================================================== */}
-          <section id="portal-login-section" className="relative bg-slate-900 text-white overflow-hidden py-16 lg:py-24">
+          <section id="portal-login-section" className="relative bg-gradient-to-br from-emerald-950/70 via-slate-900/60 to-red-950/70 text-white overflow-hidden py-16 lg:py-24">
         {/* Background Image Scrim */}
         <div className="absolute inset-0 z-0 opacity-20">
           <img
@@ -661,7 +661,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               (e.currentTarget as HTMLElement).style.display = 'none';
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/90 via-slate-900/95 to-slate-900" />
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/65 via-slate-950/70 to-red-900/65" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
@@ -1811,10 +1811,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           10. 📞 Contact Us
           11. ℹ️ About the School
           ======================================================== */}
-      <section className="bg-white py-12 border-b border-slate-200">
+      <section className="bg-white/10 backdrop-blur-[1px] py-12 border-b border-white/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-2xl mx-auto mb-8">
+          <div className="text-center max-w-2xl mx-auto mb-8 bg-white/92 backdrop-blur-md rounded-3xl px-6 py-6 border border-white/80 shadow-lg">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
               Community & Visitor Portal
             </span>
@@ -1948,10 +1948,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* ========================================================
           INTERACTIVE CONTENT SECTION 1: ANNOUNCEMENTS
           ======================================================== */}
-      <section id="announcements-section" className="py-12 bg-slate-50 border-b border-slate-200 scroll-mt-28">
+      <section id="announcements-section" className="py-12 bg-white/10 backdrop-blur-[1px] border-b border-white/25 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-3 border-b border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 p-5 rounded-2xl bg-white/92 backdrop-blur-md border border-white/80 shadow-md">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-amber-600 uppercase tracking-wide">
                 <span>📢 School Broadcast</span>
@@ -2038,10 +2038,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* ========================================================
           INTERACTIVE CONTENT SECTION 2: UPCOMING EVENTS & TICKETING
           ======================================================== */}
-      <section id="events-section" className="py-12 bg-white border-b border-slate-200 scroll-mt-28">
+      <section id="events-section" className="py-12 bg-white/10 backdrop-blur-[1px] border-b border-white/25 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-3 border-b border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 p-5 rounded-2xl bg-white/92 backdrop-blur-md border border-white/80 shadow-md">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-indigo-600 uppercase tracking-wide">
                 <span>🗓️ Campus Happenings & Ticketing</span>
@@ -2172,10 +2172,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* ========================================================
           INTERACTIVE CONTENT SECTION 3: SCHOOL CALENDAR
           ======================================================== */}
-      <section id="calendar-section" className="py-12 bg-slate-50 border-b border-slate-200 scroll-mt-28">
+      <section id="calendar-section" className="py-12 bg-white/10 backdrop-blur-[1px] border-b border-white/25 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-3 border-b border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 p-5 rounded-2xl bg-white/92 backdrop-blur-md border border-white/80 shadow-md">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wide">
                 <span>📅 Academic Year 2026</span>
@@ -2283,10 +2283,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           SECTION: SCHOOL TRANSPORT & FLEET OPERATIONS BAY
           Safe Commute, Real-Time Boarding & Route Network
           ======================================================== */}
-      <section id="transport-section" className="py-16 bg-gradient-to-b from-slate-50 via-amber-50/20 to-white border-b border-slate-200 scroll-mt-28">
+      <section id="transport-section" className="py-16 bg-white/10 backdrop-blur-[1px] border-b border-white/25 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 p-6 rounded-2xl bg-white/92 backdrop-blur-md border border-white/80 shadow-md">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100 border border-amber-300 rounded-full text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">
                 <span>🚌</span>
@@ -2416,10 +2416,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           SECTION: CO-CURRICULAR ACTIVITIES & TALENT DEVELOPMENT
           Sports Academies, Clubs & Societies, Tournaments & Portfolios
           ======================================================== */}
-      <section id="cocurricular-section" className="py-16 bg-gradient-to-b from-white via-emerald-50/25 to-slate-50 border-b border-slate-200 scroll-mt-28">
+      <section id="cocurricular-section" className="py-16 bg-white/10 backdrop-blur-[1px] border-b border-white/25 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 p-6 rounded-2xl bg-white/92 backdrop-blur-md border border-white/80 shadow-md">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 border border-emerald-300 rounded-full text-emerald-900 text-xs font-bold uppercase tracking-wider mb-2">
                 <span>🎯</span>
@@ -2550,54 +2550,54 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           RECOMMENDED LANDING PAGE FOOTER:
           Contact School • Help & Support • Privacy • Terms
           ======================================================== */}
-      <footer className="bg-slate-950 text-slate-400 py-12 border-t border-slate-800 text-xs">
+      <footer className="edusmart-purple-footer text-white/90 py-5 border-t border-purple-400/40 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
-            <div className="flex items-center gap-3">
-              <div className="bg-white p-2 rounded-xl border border-slate-800 shadow-sm">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3.5 pb-4 border-b border-white/25">
+            <div className="flex items-center gap-2.5">
+              <div className="bg-white p-1.5 rounded-xl border border-white/60 shadow-sm">
                 <EduSmartGadsaLogo variant="horizontal" size="sm" />
               </div>
             </div>
 
             {/* Exactly: Privacy Policy | Terms of Use | Help & Support | Contact School */}
-            <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-300">
+            <div className="flex flex-wrap items-center justify-center gap-3.5 text-xs font-semibold text-white">
               <button 
                 onClick={() => setActiveModal('privacy')}
-                className="hover:text-emerald-400 transition-colors"
+                className="hover:text-amber-200 transition-colors cursor-pointer"
               >
                 Privacy Policy
               </button>
-              <span className="text-slate-700">|</span>
+              <span className="text-white/40">|</span>
               <button 
                 onClick={() => setActiveModal('terms')}
-                className="hover:text-emerald-400 transition-colors"
+                className="hover:text-amber-200 transition-colors cursor-pointer"
               >
                 Terms of Use
               </button>
-              <span className="text-slate-700">|</span>
+              <span className="text-white/40">|</span>
               <button 
                 onClick={() => setActiveModal('help')}
-                className="hover:text-emerald-400 transition-colors"
+                className="hover:text-amber-200 transition-colors cursor-pointer"
               >
                 Help & Support
               </button>
-              <span className="text-slate-700">|</span>
+              <span className="text-white/40">|</span>
               <button 
                 onClick={() => setActiveModal('contact_us')}
-                className="hover:text-emerald-400 transition-colors"
+                className="hover:text-amber-200 transition-colors cursor-pointer"
               >
                 Contact School
               </button>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-[11px]">
+          <div className="mt-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-white/85 text-[11px]">
             <div>
               © 2026 EduSmart Academy. Authorized by the Ministry of Education & KICD. All rights reserved.
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-200" />
               <span>Single-Grade Compartmentalization & Data Protection Enforced</span>
             </div>
           </div>

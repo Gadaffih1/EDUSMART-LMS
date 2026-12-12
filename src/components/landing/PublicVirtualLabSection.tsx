@@ -179,11 +179,11 @@ export const PublicVirtualLabSection: React.FC<PublicVirtualLabSectionProps> = (
   ];
 
   return (
-    <section id="virtuallab-section" className="py-16 sm:py-24 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white relative overflow-hidden border-b border-slate-800">
+    <section id="virtuallab-section" className="py-16 sm:py-24 bg-slate-950/78 backdrop-blur-md text-white relative overflow-hidden border-b border-white/20">
       {/* Background ambient lighting */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-[-10%] w-[28rem] h-[28rem] rounded-full bg-emerald-600/15 blur-3xl" />
-        <div className="absolute bottom-1/4 right-[-10%] w-[32rem] h-[32rem] rounded-full bg-blue-600/20 blur-3xl" />
+        <div className="absolute top-1/4 left-[-10%] w-[28rem] h-[28rem] rounded-full bg-emerald-500/25 blur-3xl" />
+        <div className="absolute bottom-1/4 right-[-10%] w-[32rem] h-[32rem] rounded-full bg-red-500/25 blur-3xl" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">

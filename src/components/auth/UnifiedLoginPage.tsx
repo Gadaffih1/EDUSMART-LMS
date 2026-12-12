@@ -188,22 +188,24 @@ export const UnifiedLoginPage: React.FC<UnifiedLoginPageProps> = ({
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-sky-50/30 to-slate-100 flex flex-col justify-between selection:bg-blue-600 selection:text-white">
       {/* Top Header Navigation */}
-      <header className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2">
+      <header className="w-full edusmart-purple-header border-b border-purple-400/50 shadow-sm">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBackToLanding}
-          className="min-h-[40px] flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-blue-700 bg-white/90 hover:bg-white px-3.5 py-2 rounded-xl border border-slate-200 transition-all shadow-2xs cursor-pointer"
+          className="min-h-[40px] flex items-center gap-2 text-xs font-bold text-slate-900 hover:text-blue-700 bg-white/90 hover:bg-white px-3.5 py-2 rounded-xl border border-white/80 transition-all shadow-2xs cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 text-slate-500 shrink-0" />
+          <ArrowLeft className="w-4 h-4 text-slate-700 shrink-0" />
           <span>Back to Website</span>
         </button>
 
         <div className="flex items-center gap-2">
           <PWAInstallButton variant="compact" label="Install App" />
-          <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-600 bg-white/90 px-3 py-1.5 rounded-xl border border-slate-200">
+          <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-800 bg-white/90 px-3 py-1.5 rounded-xl border border-white/80">
             <Database className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
             <span className="text-emerald-700 font-bold">Tenant Isolated</span>
           </div>
+        </div>
         </div>
       </header>
 
@@ -366,7 +368,7 @@ export const UnifiedLoginPage: React.FC<UnifiedLoginPageProps> = ({
       </main>
 
       {/* Footer */}
-      <footer className="w-full py-4 text-center text-xs text-slate-500 border-t border-slate-200/80 bg-white/60">
+      <footer className="w-full py-2 text-center text-xs text-white/95 border-t border-purple-400/40 edusmart-purple-footer">
         <p>© 2026 EduSmart LMS. Protected under Ministry of Education Kenya & Data Protection Guidelines.</p>
       </footer>
     </div>

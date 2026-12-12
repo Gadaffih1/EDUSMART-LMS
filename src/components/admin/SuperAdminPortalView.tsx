@@ -166,25 +166,25 @@ export const SuperAdminPortalView: React.FC<SuperAdminPortalViewProps> = ({
       {/* ========================================================
           1. TOP EXECUTIVE ROOT NAVBAR (MATCHING PANEL 4 IN USER DIAGRAM)
           ======================================================== */}
-      <header className="z-40 shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <header className="z-40 shrink-0 edusmart-purple-header backdrop-blur-md border-b border-purple-400/50 shadow-sm">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-18 py-2 flex items-center justify-between gap-2 sm:gap-4">
           
           {/* Brand & Platform Admin Badge */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <div className="bg-white p-1 sm:p-1.5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-center shrink-0">
+            <div className="bg-white p-1 sm:p-1.5 rounded-xl shadow-sm border border-white/60 flex items-center justify-center shrink-0">
               <EduSmartGadsaLogo forceSystemLogo variant="emblem" size="sm" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5" />
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-100 flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
                   <span>Platform Management Console</span>
                 </span>
-                <span className="hidden sm:inline-flex bg-blue-50 text-blue-800 text-[9px] font-bold px-1.5 py-0.5 rounded border border-blue-100">
+                <span className="hidden sm:inline-flex bg-white/15 text-white text-[9px] font-bold px-1.5 py-0.5 rounded border border-white/25">
                   SUPER ADMIN PORTAL
                 </span>
               </div>
-              <h1 className="text-xs sm:text-base font-extrabold text-slate-950 tracking-tight">
+              <h1 className="text-xs sm:text-base font-extrabold text-white tracking-tight">
                 EduSmart Platform Admin
               </h1>
             </div>
@@ -239,21 +239,21 @@ export const SuperAdminPortalView: React.FC<SuperAdminPortalViewProps> = ({
 
             {/* Notifications Bell */}
             <button 
-              className="p-1.5 sm:p-2 text-slate-500 hover:text-blue-700 rounded-xl hover:bg-blue-50 transition-colors relative"
+              className="p-1.5 sm:p-2 text-white/90 hover:text-white rounded-xl hover:bg-white/15 transition-colors relative"
               title="Platform Alerts"
             >
               <Bell className="w-4 h-4" />
-              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-blue-600" />
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-300" />
             </button>
 
             {/* Platform Owner Avatar Badge (Panel 4) */}
-            <div className="flex items-center gap-2 pl-2 sm:pl-3 border-l border-slate-200">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-blue-700 to-blue-900 text-white font-extrabold text-xs flex items-center justify-center shadow-xs">
+            <div className="flex items-center gap-2 pl-2 sm:pl-3 border-l border-white/25">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white/20 border border-white/30 text-white font-extrabold text-xs flex items-center justify-center shadow-xs">
                 PO
               </div>
               <div className="hidden sm:block text-left leading-tight">
-                <div className="text-xs font-bold text-slate-900">Platform Owner</div>
-                <div className="text-[10px] text-blue-700 font-semibold">Super Admin</div>
+                <div className="text-xs font-bold text-white">Platform Owner</div>
+                <div className="text-[10px] text-purple-100 font-semibold">Super Admin</div>
               </div>
             </div>
 
@@ -261,7 +261,7 @@ export const SuperAdminPortalView: React.FC<SuperAdminPortalViewProps> = ({
               <button
                 type="button"
                 onClick={onBackToLanding}
-                className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-blue-800 hover:bg-blue-50 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 transition-all cursor-pointer"
+                className="flex items-center gap-1.5 text-xs font-semibold text-slate-900 bg-white/90 hover:bg-white px-2.5 sm:px-3 py-1.5 rounded-xl border border-white/80 transition-all cursor-pointer"
                 title="Open the public site"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -273,7 +273,7 @@ export const SuperAdminPortalView: React.FC<SuperAdminPortalViewProps> = ({
               <button
                 type="button"
                 onClick={onSignOut}
-                className="flex items-center gap-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50 px-2.5 sm:px-3 py-1.5 rounded-xl border border-rose-200 transition-all cursor-pointer"
+                className="flex items-center gap-1.5 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 sm:px-3 py-1.5 rounded-xl border border-rose-200 transition-all cursor-pointer"
                 title="Sign out of the platform admin"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -731,13 +731,13 @@ export const SuperAdminPortalView: React.FC<SuperAdminPortalViewProps> = ({
         </main>
       )}
 
-      <footer className="bg-slate-950 border-t border-slate-800 py-6 text-center text-xs text-slate-300">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <footer className="edusmart-purple-footer border-t border-purple-400/40 py-3 text-center text-xs text-white/95">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span className="w-2 h-2 rounded-full bg-emerald-200"></span>
             <span>EduSmart Multi-Tenant Governance System · Platform Administration</span>
           </div>
-          <div className="text-[11px] text-slate-400">
+          <div className="text-[11px] text-white/85">
             Choose a section in the side menu. Campus Switcher stays in the header.
           </div>
         </div>

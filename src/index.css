@@ -71,6 +71,75 @@ table {
   clip-path: none !important;
 }
 
+/* =========================================================================
+   GLOBAL RAISED 3D GRIDS WITH PURPLISH MARGINS & LANDING THEME PALETTES
+   ========================================================================= */
+.edusmart-landing-green-red-bg {
+  background-color: #22c55e;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(74, 222, 128, 0.92) 0%, rgba(34, 197, 94, 0.58) 36%, transparent 66%),
+    radial-gradient(circle at 88% 18%, rgba(248, 113, 113, 0.92) 0%, rgba(239, 68, 68, 0.62) 38%, transparent 68%),
+    radial-gradient(circle at 82% 82%, rgba(34, 197, 94, 0.9) 0%, rgba(22, 163, 74, 0.55) 40%, transparent 68%),
+    radial-gradient(circle at 16% 78%, rgba(239, 68, 68, 0.92) 0%, rgba(220, 38, 38, 0.58) 38%, transparent 66%),
+    linear-gradient(135deg, #22c55e 0%, #4ade80 24%, #fb7185 52%, #ef4444 76%, #16a34a 100%);
+}
+
+.edusmart-purple-header {
+  background-color: #6b21a8;
+  background-image: linear-gradient(
+    105deg,
+    #581c87 0%,
+    #7e22ce 50%,
+    #6b21a8 100%
+  );
+  border-bottom-color: rgba(192, 132, 252, 0.45) !important;
+}
+
+.edusmart-purple-footer {
+  background-color: #4c1d95;
+  background-image: linear-gradient(
+    105deg,
+    #3b0764 0%,
+    #6b21a8 50%,
+    #4c1d95 100%
+  );
+  border-top-color: rgba(192, 132, 252, 0.45) !important;
+}
+
+/* Slightly raised 3D effect on every content grid with red grid margins */
+:where(.grid:not(header *):not(nav *):not(button *):not(table *):not(.no-3d-grid)) {
+  background-color: rgba(239, 68, 68, 0.14);
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 1.5px solid rgba(220, 38, 38, 0.55);
+  box-shadow:
+    0 0 0 3px rgba(239, 68, 68, 0.24),
+    0 10px 22px -6px rgba(153, 27, 27, 0.28),
+    0 4px 8px -2px rgba(185, 28, 28, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: perspective(1200px) translateZ(0);
+}
+
+:where(.grid:not(header *):not(nav *):not(button *):not(table *):not(.no-3d-grid)) > :where(*:not(input):not(select):not(textarea):not(label)) {
+  border-radius: 0.875rem;
+  box-shadow:
+    0 6px 14px -3px rgba(127, 29, 29, 0.24),
+    0 3px 6px -2px rgba(185, 28, 28, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(185, 28, 28, 0.22);
+  transform: translateY(-1px) translateZ(0);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:where(.grid:not(header *):not(nav *):not(button *):not(table *):not(.no-3d-grid)) > :where(*:not(input):not(select):not(textarea):not(label)):hover {
+  transform: translateY(-3px) translateZ(0);
+  box-shadow:
+    0 12px 24px -5px rgba(127, 29, 29, 0.3),
+    0 5px 10px -2px rgba(185, 28, 28, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 0 rgba(220, 38, 38, 0.3);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -79,6 +148,10 @@ table {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  :where(.grid:not(header *):not(nav *):not(button *):not(table *):not(.no-3d-grid)) > :where(*) {
+    transform: none !important;
   }
 }
 
@@ -213,6 +286,21 @@ html.high-contrast .shadow-xl {
   box-shadow: 0 0 0 1px #000000 !important;
 }
 
+html.high-contrast .edusmart-landing-green-red-bg,
+html.high-contrast .edusmart-purple-header,
+html.high-contrast .edusmart-purple-footer {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.high-contrast .grid,
+html.high-contrast .grid > * {
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
 /* 4. Screen-Reader Enhanced Navigation Badges */
 [data-screen-reader-friendly="true"] .a11y-sr-badge {
   display: inline-flex !important;
@@ -270,6 +358,15 @@ html.high-contrast .shadow-xl {
     page-break-inside: avoid;
     width: 100% !important;
     max-width: 100% !important;
+  }
+
+  .grid,
+  .grid > * {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    border-color: #cbd5e1 !important;
+    padding: 0 !important;
   }
 
   table {
